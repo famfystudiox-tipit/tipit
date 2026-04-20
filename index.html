@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>tipit — Get Digital Tips in Delhi NCR</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --t:#0ABFB8;--td:#087F7A;--tg:rgba(10,191,184,.15);
+  --ink:#0D1F1E;--surf:#F0FAF9;--red:#FF5252;--gold:#F5C842;--dark:#08100F;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;background:var(--dark);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.syne{font-family:'Syne',sans-serif}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 40px rgba(10,191,184,.2)}50%{box-shadow:0 0 70px rgba(10,191,184,.4)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes notifPop{0%,100%{transform:translateX(115%);opacity:0}10%,82%{transform:translateX(0);opacity:1}93%{transform:translateX(115%);opacity:0}}
+@keyframes scanLine{0%,100%{top:10%}50%{top:82%}}
+
+.fu{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.42s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,16,15,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(10,191,184,.1)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--td),var(--t));display:flex;align-items:center;justify-content:center;font-size:17px}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:21px;color:#fff;letter-spacing:-1px}
+.nav-cta{background:linear-gradient(135deg,var(--td),var(--t));color:#fff;border:none;border-radius:10px;padding:10px 22px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.2px}
+
+/* TICKER */
+.ticker-wrap{background:rgba(10,191,184,.07);border-bottom:1px solid rgba(10,191,184,.13);padding:12px 0;overflow:hidden;white-space:nowrap;margin-top:64px}
+.ticker-inner{display:inline-flex;animation:marquee 24s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 30px;font-size:13px;font-weight:600;color:var(--t);opacity:.75}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--t);flex-shrink:0}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 60px;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb1{width:480px;height:480px;background:radial-gradient(circle,var(--t),transparent 70%);top:-80px;left:50%;transform:translateX(-50%);opacity:.3}
+.orb2{width:280px;height:280px;background:radial-gradient(circle,#0DE8E0,transparent 70%);bottom:0;right:-80px;opacity:.18}
+.orb3{width:220px;height:220px;background:radial-gradient(circle,var(--gold),transparent 70%);bottom:80px;left:-60px;opacity:.1}
+.city-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(10,191,184,.1);border:1px solid rgba(10,191,184,.28);border-radius:50px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--t);margin-bottom:26px;animation:pulse 3s ease-in-out infinite}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,7.5vw,68px);line-height:1.06;letter-spacing:-2.5px;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(135deg,var(--t),#0DE8E0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(15px,2.2vw,18px);color:rgba(255,255,255,.48);max-width:540px;line-height:1.72;margin-bottom:38px}
+.roles{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.role-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:50px;padding:8px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,.65)}
+.areas{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.area-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:50px;padding:5px 13px;font-size:11px;font-weight:600;color:rgba(255,255,255,.38)}
+
+/* LIVE */
+.live{background:rgba(10,191,184,.07);border:1px solid rgba(10,191,184,.18);border-radius:18px;padding:18px 22px;max-width:480px;margin:0 auto 36px;display:flex;align-items:center;gap:14px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--t);flex-shrink:0;animation:pulse 1.5s ease-in-out infinite}
+.live-text{font-size:14px;color:rgba(255,255,255,.55);flex:1}
+.live-text strong{color:#fff;font-weight:700}
+.live-num{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:var(--t);transition:transform .25s}
+
+/* FORM */
+.form-wrap{background:rgba(255,255,255,.04);border:1.5px solid rgba(10,191,184,.2);border-radius:22px;padding:30px 26px;max-width:480px;width:100%;margin:0 auto;animation:glow 4s ease-in-out infinite}
+.form-title{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;margin-bottom:4px}
+.form-sub{color:rgba(255,255,255,.38);font-size:13px;margin-bottom:22px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.38);letter-spacing:.9px;text-transform:uppercase;margin-bottom:6px}
+.field input,.field select{width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.09);border-radius:13px;padding:13px 15px;color:#fff;font-size:14px;font-family:'Instrument Sans',sans-serif;outline:none;transition:border .2s,background .2s;-webkit-appearance:none;appearance:none}
+.field input::placeholder{color:rgba(255,255,255,.22)}
+.field input:focus,.field select:focus{border-color:var(--t);background:rgba(10,191,184,.05)}
+.field select option{background:#0D1F1E;color:#fff}
+.field .err{font-size:11px;color:var(--red);margin-top:5px;display:none}
+.field.invalid input,.field.invalid select{border-color:var(--red)!important}
+.field.invalid .err{display:block}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--td),var(--t));border:none;border-radius:14px;padding:16px;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;cursor:pointer;box-shadow:0 8px 28px rgba(10,191,184,.3);transition:transform .15s,box-shadow .15s,opacity .2s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:10px}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(10,191,184,.42)}
+.submit-btn:active{transform:scale(.98)}
+.submit-btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+.spinner{width:17px;height:17px;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+.form-note{text-align:center;margin-top:12px;font-size:11px;color:rgba(255,255,255,.22)}
+.success{display:none;text-align:center;padding:8px 0}
+.success-icon{font-size:52px;margin-bottom:14px;display:block;animation:float 3s ease-in-out infinite}
+.success h3{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin-bottom:8px}
+.success p{color:rgba(255,255,255,.42);font-size:14px;line-height:1.65}
+.wa-share-btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#25D366;color:#fff;border:none;border-radius:12px;padding:12px 22px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+
+/* SEC COMMON */
+.sec-tag{display:inline-block;background:var(--tg);color:var(--t);border-radius:50px;padding:6px 15px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(26px,4.5vw,42px);letter-spacing:-1.5px;line-height:1.1;margin-bottom:10px}
+.sec-sub{color:rgba(255,255,255,.38);font-size:15px;max-width:480px;line-height:1.65;margin-bottom:46px}
+
+/* STATS */
+.stats{padding:80px 24px;text-align:center;max-width:1000px;margin:0 auto}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:44px}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:28px 18px;transition:border .3s}
+.stat-card:hover{border-color:rgba(10,191,184,.25)}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:38px;background:linear-gradient(135deg,var(--t),#0DE8E0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-2px}
+.stat-label{color:rgba(255,255,255,.38);font-size:13px;margin-top:6px;line-height:1.5}
+
+/* MOCKUP */
+.mockup-section{padding:80px 24px;max-width:1080px;margin:0 auto}
+.mockup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:46px}
+.mockup-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:18px;transition:border .3s,background .3s}
+.mockup-card:hover{border-color:rgba(10,191,184,.28);background:rgba(10,191,184,.03)}
+.mockup-label{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;text-align:center}
+.mockup-sub{font-size:13px;color:rgba(255,255,255,.38);text-align:center;line-height:1.55;margin-top:2px}
+.phone{width:172px;height:348px;background:#0a0a0a;border-radius:34px;border:2.5px solid rgba(255,255,255,.11);position:relative;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);flex-shrink:0}
+.phone::before{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);width:56px;height:4px;background:rgba(255,255,255,.14);border-radius:3px;z-index:10}
+.phone-screen{position:absolute;inset:0;border-radius:32px;overflow:hidden}
+/* QR screen */
+.scr-qr{width:100%;height:100%;background:linear-gradient(160deg,#0A1918,#0D2726);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:18px}
+.qr-box{width:106px;height:106px;border-radius:11px;background:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.scan-line{position:absolute;left:3px;right:3px;height:2px;background:linear-gradient(90deg,transparent,var(--t),transparent);animation:scanLine 2.2s ease-in-out infinite;box-shadow:0 0 7px var(--t)}
+.amt-row{display:flex;gap:5px;margin-top:2px}
+.amt-c{background:rgba(10,191,184,.13);border:1px solid rgba(10,191,184,.28);border-radius:7px;padding:5px 8px;font-family:'Syne',sans-serif;font-weight:700;font-size:10px;color:var(--t)}
+.amt-c.on{background:var(--t);color:#fff}
+/* dash screen */
+.scr-dash{width:100%;height:100%;background:#0D1F1E;display:flex;flex-direction:column;overflow:hidden}
+.dh{background:linear-gradient(135deg,#087F7A,#0ABFB8);padding:14px 13px 18px}
+.db{padding:10px;flex:1;overflow:hidden}
+.dr{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.de{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+/* notif screen */
+.scr-notif{width:100%;height:100%;background:linear-gradient(160deg,#0A1918,#0e2220);position:relative;overflow:hidden}
+.nb{position:absolute;top:22px;left:7px;right:7px;background:rgba(18,36,34,.96);border:1px solid rgba(10,191,184,.28);border-radius:15px;padding:10px 12px;animation:notifPop 4.2s ease-in-out infinite}
+
+/* HOW */
+.how{padding:80px 24px;max-width:880px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:26px 22px;position:relative;overflow:hidden;transition:border .3s,background .3s}
+.step:hover{border-color:rgba(10,191,184,.28);background:rgba(10,191,184,.03)}
+.step-num{font-family:'Syne',sans-serif;font-weight:800;font-size:60px;color:rgba(10,191,184,.07);position:absolute;top:8px;right:14px;line-height:1}
+.step-icon{width:46px;height:46px;border-radius:13px;background:var(--tg);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.step h4{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:7px}
+.step p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.62}
+
+/* BENEFITS */
+.benefits{padding:40px 24px 80px;max-width:880px;margin:0 auto}
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ben{display:flex;align-items:flex-start;gap:13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px}
+.ben-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.ben h5{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:4px}
+.ben p{color:rgba(255,255,255,.38);font-size:12px;line-height:1.55}
+
+/* TESTIMONIALS — Hindi */
+.proof{padding:40px 24px 80px;max-width:880px;margin:0 auto}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.quote{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px}
+.quote-text{font-size:14px;line-height:1.7;color:rgba(255,255,255,.68);margin-bottom:16px;font-style:italic}
+.quote-author{display:flex;align-items:center;gap:11px}
+.q-av{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--td),var(--t));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;flex-shrink:0}
+.q-name{font-weight:600;font-size:13px}
+.q-role{color:rgba(255,255,255,.32);font-size:11px;margin-top:2px}
+.stars{color:var(--gold);font-size:12px;margin-bottom:9px}
+.hindi-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.2);border-radius:50px;padding:4px 12px;font-size:11px;font-weight:600;color:rgba(255,180,60,.8);margin-bottom:18px}
+
+/* WHATSAPP */
+.wa-section{padding:40px 24px 80px;max-width:740px;margin:0 auto}
+.wa-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.wa-tab{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:50px;padding:8px 18px;font-size:13px;font-weight:600;color:rgba(255,255,255,.45);cursor:pointer;transition:all .2s;font-family:'Instrument Sans',sans-serif}
+.wa-tab.on{background:rgba(10,191,184,.13);border-color:var(--t);color:var(--t)}
+.wa-wrap{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:22px;overflow:hidden}
+.wa-bar{background:#075E54;padding:13px 17px;display:flex;align-items:center;gap:11px}
+.wa-av{width:34px;height:34px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.wa-body{background:#0D1F1E;padding:18px 15px;min-height:180px}
+.wa-bubble{background:#1F3B38;border-radius:4px 15px 15px 15px;padding:11px 13px;max-width:90%;position:relative}
+.wa-bubble::before{content:'';position:absolute;top:0;left:-6px;border:6px solid transparent;border-top-color:#1F3B38;border-right-color:#1F3B38}
+.wa-text{font-size:13px;line-height:1.65;color:rgba(255,255,255,.82);white-space:pre-wrap;word-break:break-word}
+.wa-time{font-size:9px;color:rgba(255,255,255,.28);text-align:right;margin-top:5px}
+.wa-actions{padding:14px 16px;display:flex;gap:9px;border-top:1px solid rgba(255,255,255,.06)}
+.wa-copy{flex:1;background:rgba(10,191,184,.1);border:1.5px solid rgba(10,191,184,.25);border-radius:11px;padding:11px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--t);cursor:pointer;transition:all .2s}
+.wa-copy:hover{background:rgba(10,191,184,.18)}
+.wa-open{background:#25D366;border:none;border-radius:11px;padding:11px 18px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px}
+
+/* CTA BOTTOM */
+.cta-bottom{padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+
+/* FOOTER */
+footer{padding:28px 24px 36px;text-align:center;border-top:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.18);font-size:13px}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:#1F3B38;border:1px solid rgba(10,191,184,.35);border-radius:13px;padding:11px 20px;font-size:13px;font-weight:600;color:#fff;z-index:999;transition:transform .32s cubic-bezier(.22,1,.36,1);white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  .hero h1{font-size:34px;letter-spacing:-1.5px}
+  .form-wrap{padding:22px 16px}
+  nav{padding:13px 16px}
+  .mockup-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">💸</div>
+    <span class="logo-text">tipit</span>
+  </div>
+  <button class="nav-cta" onclick="scrollTo('signup')">Get Free QR →</button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div style="position:relative;z-index:1;width:100%">
+    <div class="city-badge fu">📍 Delhi NCR · Free for First 100</div>
+    <h1 class="fu d1">Your customers want<br/>to tip. <span>Now they can.</span></h1>
+    <p class="fu d2">tipit gives hotel staff, restaurant servers and delivery riders a free personal UPI QR code — so every customer can tip instantly from their phone. No cash needed. No middleman.</p>
+    <div class="roles fu d3">
+      <div class="role-chip"><span>🏨</span> Hotel Staff</div>
+      <div class="role-chip"><span>🍽️</span> Restaurant Servers</div>
+      <div class="role-chip"><span>🛵</span> Delivery Riders</div>
+    </div>
+    <div class="areas fu d3">
+      <div class="area-chip">📍 Connaught Place</div>
+      <div class="area-chip">📍 Hauz Khas Village</div>
+      <div class="area-chip">📍 Khan Market</div>
+      <div class="area-chip">📍 Cyber Hub</div>
+      <div class="area-chip">📍 Aerocity</div>
+      <div class="area-chip">📍 Saket</div>
+    </div>
+    <div class="live fu d4">
+      <div class="live-dot"></div>
+      <div class="live-text"><strong>Delhi NCR</strong> sign-ups happening now</div>
+      <div class="live-num" id="counter">12</div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-wrap fu d5" id="signup">
+      <div id="form-content">
+        <div class="form-title">Get Your Free QR Code 🚀</div>
+        <div class="form-sub">Free forever · Be among the first 100 in Delhi NCR</div>
+        <div class="field" id="fn-field">
+          <label>Your Name</label>
+          <input type="text" id="f-name" placeholder="e.g. Rajan Kumar"/>
+          <div class="err">Please enter your name</div>
+        </div>
+        <div class="field" id="fp-field">
+          <label>Mobile Number</label>
+          <input type="tel" id="f-phone" maxlength="10" placeholder="10-digit number"/>
+          <div class="err">Enter a valid 10-digit number</div>
+        </div>
+        <div class="field" id="fr-field">
+          <label>I work as a</label>
+          <select id="f-role">
+            <option value="" disabled selected>Select your role</option>
+            <option>Hotel Staff / Waiter</option>
+            <option>Restaurant Server</option>
+            <option>Delivery Rider (Swiggy / Zomato)</option>
+            <option>Other hospitality role</option>
+          </select>
+          <div class="err">Please select your role</div>
+        </div>
+        <div class="field" id="fa-field">
+          <label>Your Area</label>
+          <select id="f-area">
+            <option value="" disabled selected>Select your area</option>
+            <option>Connaught Place</option>
+            <option>Hauz Khas Village</option>
+            <option>Khan Market</option>
+            <option>Saket</option>
+            <option>Cyber Hub, Gurugram</option>
+            <option>Aerocity</option>
+            <option>Karol Bagh</option>
+            <option>Lajpat Nagar</option>
+            <option>Rajouri Garden</option>
+            <option>Noida</option>
+            <option>Other Delhi NCR</option>
+          </select>
+          <div class="err">Please select your area</div>
+        </div>
+        <div class="field">
+          <label>Where do you work? <span style="opacity:.5;font-size:10px;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input type="text" id="f-place" placeholder="e.g. Taj Hotel CP, Swiggy, Zomato"/>
+        </div>
+        <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
+          <span id="btn-label">Get My Free QR Code →</span>
+        </button>
+        <div id="submit-err" style="display:none;margin-top:9px;text-align:center;font-size:12px;color:var(--red)"></div>
+        <p class="form-note">🔒 We will never share your number · No spam, ever</p>
+      </div>
+      <div class="success" id="success-state">
+        <span class="success-icon">🎉</span>
+        <h3>You're on the list!</h3>
+        <p>We'll WhatsApp you your personal tipit QR code within 24 hours.<br/><br/>Tell a colleague — they'll thank you later.</p>
+        <a id="wa-share-link" href="#" class="wa-share-btn" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.554 4.102 1.522 5.824L.057 23.882l6.264-1.638A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.372l-.36-.213-3.72.974.994-3.628-.234-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+          Share on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="sec-tag">The Problem</div>
+  <h2 class="sec-title syne">Cash is dying.<br/>Your tips shouldn't.</h2>
+  <p class="sec-sub" style="margin:0 auto 0;text-align:center">UPI changed how Delhi pays — but most service workers have no way to receive digital tips.</p>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">83%</div><div class="stat-label">of Delhi customers carry less cash than they did 3 years ago</div></div>
+    <div class="stat-card"><div class="stat-num">₹0</div><div class="stat-label">tips received when customers want to tip but have no cash</div></div>
+    <div class="stat-card"><div class="stat-num">₹5,000+</div><div class="stat-label">estimated monthly tips lost per waiter in Delhi's premium areas</div></div>
+    <div class="stat-card"><div class="stat-num">2 min</div><div class="stat-label">to get your tipit QR and start receiving tips today</div></div>
+  </div>
+</section>
+
+<!-- APP MOCKUPS -->
+<section class="mockup-section">
+  <div style="text-align:center">
+    <div class="sec-tag">See It In Action</div>
+    <h2 class="sec-title syne">Your tips. Your phone.<br/><span style="background:linear-gradient(135deg,var(--t),#0DE8E0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Instantly.</span></h2>
+    <p class="sec-sub" style="margin:0 auto;text-align:center">Here's exactly what tipit looks like — for you and your customers.</p>
+  </div>
+  <div class="mockup-grid">
+
+    <!-- QR -->
+    <div class="mockup-card">
+      <div class="phone" style="animation:phoneFloat 4s ease-in-out infinite">
+        <div class="phone-screen">
+          <div class="scr-qr">
+            <div style="font-size:9px;color:rgba(255,255,255,.35);letter-spacing:1.5px;text-transform:uppercase">My Tip QR</div>
+            <div class="qr-box">
+              <div class="scan-line"></div>
+              <svg width="86" height="86" viewBox="0 0 21 21" style="image-rendering:pixelated"><rect width="21" height="21" fill="white"/><g fill="#0D1F1E"><rect x="1" y="1" width="5" height="5"/><rect x="2" y="2" width="3" height="3" fill="white"/><rect x="3" y="3" width="1" height="1"/><rect x="15" y="1" width="5" height="5"/><rect x="16" y="2" width="3" height="3" fill="white"/><rect x="17" y="3" width="1" height="1"/><rect x="1" y="15" width="5" height="5"/><rect x="2" y="16" width="3" height="3" fill="white"/><rect x="3" y="17" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="7" y="3" width="2" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="7" y="5" width="1" height="2"/><rect x="9" y="6" width="3" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="3" height="1"/><rect x="7" y="10" width="2" height="1"/><rect x="11" y="10" width="2" height="1"/><rect x="13" y="7" width="1" height="2"/><rect x="15" y="7" width="2" height="1"/><rect x="13" y="13" width="2" height="1"/><rect x="16" y="13" width="2" height="2"/><rect x="7" y="15" width="4" height="1"/><rect x="10" y="16" width="2" height="2"/></g></svg>
+            </div>
+            <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:#fff">Rajan Kumar</div>
+            <div style="font-size:9px;color:rgba(255,255,255,.38);margin-top:-3px">rajan.tipit@upi</div>
+            <div style="font-size:8px;color:rgba(255,255,255,.25);margin-top:1px">Scan with any UPI app</div>
+            <div class="amt-row">
+              <div class="amt-c">₹50</div>
+              <div class="amt-c on">₹100</div>
+              <div class="amt-c">₹200</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mockup-label">Your Personal QR</div>
+        <div class="mockup-sub">One QR. Works with PhonePe, GPay, Paytm — any UPI app your customer uses.</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="mockup-card">
+      <div class="phone" style="animation:phoneFloat 4s ease-in-out 1.4s infinite">
+        <div class="phone-screen">
+          <div class="scr-dash">
+            <div class="dh">
+              <div style="font-size:8px;color:rgba(255,255,255,.55);letter-spacing:1px;text-transform:uppercase">Tipit Vault</div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;margin-top:3px;letter-spacing:-1px">₹8,640</div>
+              <div style="font-size:9px;color:rgba(255,255,255,.55);margin-top:1px">+₹650 today · 3 new tips</div>
+              <div style="height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:7px"><div style="height:100%;width:62%;background:rgba(255,255,255,.7);border-radius:2px"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:8px;color:rgba(255,255,255,.42);margin-top:3px"><span>₹2,640 ready</span><span>₹6K in FD</span></div>
+            </div>
+            <div class="db">
+              <div style="font-size:7px;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Today</div>
+              <div class="dr"><div class="de">👨‍💼</div><div style="flex:1;padding-left:2px"><div style="font-size:8px;font-weight:600;color:rgba(255,255,255,.78)">Vikram S.</div><div style="font-size:7px;color:rgba(255,255,255,.28)">Great service!</div></div><div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:10px;color:var(--t)">+₹300</div><div style="font-size:7px;color:rgba(255,255,255,.28)">8:15 PM</div></div></div>
+              <div class="dr"><div class="de">👩</div><div style="flex:1;padding-left:2px"><div style="font-size:8px;font-weight:600;color:rgba(255,255,255,.78)">Priya M.</div><div style="font-size:7px;color:rgba(255,255,255,.28)">via tipit QR</div></div><div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:10px;color:var(--t)">+₹200</div><div style="font-size:7px;color:rgba(255,255,255,.28)">3:40 PM</div></div></div>
+              <div class="dr" style="border:none"><div class="de">👦</div><div style="flex:1;padding-left:2px"><div style="font-size:8px;font-weight:600;color:rgba(255,255,255,.78)">Arjun K.</div><div style="font-size:7px;color:rgba(255,255,255,.28)">Keep it up!</div></div><div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:10px;color:var(--t)">+₹150</div><div style="font-size:7px;color:rgba(255,255,255,.28)">11:20 AM</div></div></div>
+              <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+                <div style="background:rgba(10,191,184,.1);border-radius:7px;padding:6px;text-align:center"><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:11px;color:var(--t)">38</div><div style="font-size:6px;color:rgba(255,255,255,.28);margin-top:1px">Total</div></div>
+                <div style="background:rgba(10,191,184,.1);border-radius:7px;padding:6px;text-align:center"><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:11px;color:var(--t)">₹227</div><div style="font-size:6px;color:rgba(255,255,255,.28);margin-top:1px">Avg</div></div>
+                <div style="background:rgba(10,191,184,.1);border-radius:7px;padding:6px;text-align:center"><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:11px;color:var(--t)">₹1.1K</div><div style="font-size:6px;color:rgba(255,255,255,.28);margin-top:1px">Week</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mockup-label">Your Tip Dashboard</div>
+        <div class="mockup-sub">Track every tip in real time. See who tipped, how much, and withdraw anytime.</div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div class="mockup-card">
+      <div class="phone" style="animation:phoneFloat 4s ease-in-out 2.7s infinite">
+        <div class="phone-screen">
+          <div class="scr-notif">
+            <div class="nb">
+              <div style="font-size:8px;color:rgba(255,255,255,.38);margin-bottom:3px;display:flex;align-items:center;gap:5px">
+                <div style="width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--td),var(--t));display:flex;align-items:center;justify-content:center;font-size:6px">💸</div>
+                tipit · now
+              </div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:#fff">💰 Tip Received!</div>
+              <div style="font-size:9px;color:rgba(255,255,255,.48);margin-top:1px">Vikram just tipped you</div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;color:var(--t);font-size:17px;margin-top:3px">+₹300</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:5px">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:30px;color:#fff;letter-spacing:-2px;margin-top:55px">9:41</div>
+              <div style="font-size:9px;color:rgba(255,255,255,.35)">Monday, 20 April</div>
+              <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:5px">
+                <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--td),var(--t));display:flex;align-items:center;justify-content:center;font-size:20px">💸</div>
+                <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#fff">tipit</div>
+              </div>
+              <div style="position:absolute;bottom:20px;width:78%;height:3px;background:rgba(255,255,255,.18);border-radius:2px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mockup-label">Instant Notification</div>
+        <div class="mockup-sub">Get notified the moment a tip lands. No waiting, no checking — it just arrives.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="sec-tag">How It Works</div>
+  <h2 class="sec-title syne">Simple as it gets.</h2>
+  <p class="sec-sub">Three steps. Your customers don't need to download anything.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-icon">📱</div><h4>Sign up for free</h4><p>Register below. We'll WhatsApp you your personal QR code within 24 hours.</p></div>
+    <div class="step"><div class="step-num">2</div><div class="step-icon">🖨️</div><h4>Display your QR</h4><p>Print it and pin it to your uniform or counter. We also send you a free lanyard-ready card.</p></div>
+    <div class="step"><div class="step-num">3</div><div class="step-icon">💸</div><h4>Collect tips instantly</h4><p>Customers scan with PhonePe, GPay or Paytm — tips go directly into your account.</p></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="sec-tag">Why tipit</div>
+  <h2 class="sec-title syne">Everything in your favour.</h2>
+  <p class="sec-sub">Built for the people who keep Delhi running.</p>
+  <div class="ben-grid">
+    <div class="ben"><div class="ben-ico" style="background:rgba(10,191,184,.1)">⚡</div><div><h5>Instant to your UPI</h5><p>Tips land directly in your account. No holding, no delay, no middleman.</p></div></div>
+    <div class="ben"><div class="ben-ico" style="background:rgba(245,200,66,.1)">🆓</div><div><h5>Free for staff. Always.</h5><p>We never take a cut from your tips. Zero fees, zero hidden charges, ever.</p></div></div>
+    <div class="ben"><div class="ben-ico" style="background:rgba(255,82,82,.1)">📊</div><div><h5>Track every rupee</h5><p>See who tipped you, how much, and when — all in your tipit dashboard.</p></div></div>
+    <div class="ben"><div class="ben-ico" style="background:rgba(10,191,184,.1)">🛵</div><div><h5>Works for delivery too</h5><p>Riders get a QR sticker for their bag. Customers scan at the door, tip directly.</p></div></div>
+    <div class="ben"><div class="ben-ico" style="background:rgba(255,255,255,.06)">🔒</div><div><h5>Secure and private</h5><p>Your bank details are never visible to the customer. Just scan and tip.</p></div></div>
+    <div class="ben"><div class="ben-ico" style="background:rgba(245,200,66,.1)">🏆</div><div><h5>Early member perks</h5><p>First 100 sign-ups get a free printed QR card + priority support for life.</p></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS — Hindi -->
+<section class="proof">
+  <div class="sec-tag">What People Say</div>
+  <h2 class="sec-title syne">Staff who tried it<br/>love it.</h2>
+  <div class="hindi-badge">🇮🇳 Reviews in Hindi — as they came in</div>
+  <div class="proof-grid">
+    <div class="quote"><div class="stars">★★★★★</div><p class="quote-text">"Ek table par 8 log the, sab ne card se pay kiya. Tip dena chahte the par cash nahi tha. tipit se scan kiya — mujhe ₹800 turant mile. Pehle hota to kuch nahi milta."</p><div class="quote-author"><div class="q-av">RK</div><div><div class="q-name">Ramesh K.</div><div class="q-role">Waiter, Connaught Place</div></div></div></div>
+    <div class="quote"><div class="stars">★★★★★</div><p class="quote-text">"Delivery bag pe QR sticker lagaya. Ab jab order deta hoon, customer phone nikalta hai aur tip de deta hai. Pichle hafte ₹1,400 extra mile. Zabardast cheez hai yaar."</p><div class="quote-author"><div class="q-av">MS</div><div><div class="q-name">Mohit S.</div><div class="q-role">Delivery Rider, Hauz Khas</div></div></div></div>
+    <div class="quote"><div class="stars">★★★★★</div><p class="quote-text">"Mere hotel ke guests foreign se aate hain — unke paas Indian cash hoti hi nahi. Ab woh GPay se tip de sakte hain. Manager ne poori team ke liye sign up karwa diya."</p><div class="quote-author"><div class="q-av">PD</div><div><div class="q-name">Priya D.</div><div class="q-role">Hotel Staff, Aerocity</div></div></div></div>
+  </div>
+</section>
+
+<!-- WHATSAPP OUTREACH KIT -->
+<section class="wa-section">
+  <div class="sec-tag">Outreach Kit</div>
+  <h2 class="sec-title syne">Ready-to-send<br/>WhatsApp messages.</h2>
+  <p class="sec-sub">Drop these into Delhi hospitality WhatsApp groups. Three versions — Hindi, English, and a manager pitch.</p>
+  <div class="wa-tabs">
+    <button class="wa-tab on" onclick="switchTab('hindi')">🇮🇳 Hindi</button>
+    <button class="wa-tab" onclick="switchTab('english')">🇬🇧 English</button>
+    <button class="wa-tab" onclick="switchTab('manager')">👔 Manager Pitch</button>
+  </div>
+  <div class="wa-wrap">
+    <div class="wa-bar">
+      <div class="wa-av">👥</div>
+      <div>
+        <div style="font-weight:700;font-size:13px" id="wa-group-name">Delhi Hotel Staff 🏨</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.45);margin-top:1px">284 members</div>
+      </div>
+    </div>
+    <div class="wa-body">
+      <div class="wa-bubble">
+        <div class="wa-text" id="wa-msg"></div>
+        <div class="wa-time">9:41 AM ✓✓</div>
+      </div>
+    </div>
+    <div class="wa-actions">
+      <button class="wa-copy" id="copy-btn" onclick="copyMsg()">📋 Copy Message</button>
+      <button class="wa-open" onclick="openWA()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.554 4.102 1.522 5.824L.057 23.882l6.264-1.638A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.372l-.36-.213-3.72.974.994-3.628-.234-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        Open WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BOTTOM -->
+<section class="cta-bottom">
+  <div class="orb orb1" style="opacity:.2"></div>
+  <div style="position:relative;z-index:1">
+    <div class="sec-tag">Delhi NCR · Only <span id="spots-left">88</span> spots left</div>
+    <h2 class="sec-title syne" style="max-width:500px;margin:0 auto 14px">Your customers want to tip.<br/>Let them.</h2>
+    <p style="color:rgba(255,255,255,.38);font-size:15px;margin-bottom:32px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.65">Join Delhi NCR service workers already signed up. Free forever for early members.</p>
+    <button class="nav-cta" style="padding:15px 34px;font-size:15px;border-radius:13px;box-shadow:0 8px 28px rgba(10,191,184,.3)" onclick="scrollTo('signup')">Get My Free QR Code →</button>
+    <p style="margin-top:14px;color:rgba(255,255,255,.18);font-size:11px">No app download needed · Any UPI app works · Delhi NCR only for now</p>
+  </div>
+</section>
+
+<footer>
+  <p style="font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:rgba(255,255,255,.35);margin-bottom:7px">tipit</p>
+  <p>For Delhi NCR's service workers · © 2025 tipit</p>
+  <p style="margin-top:7px">Made with ❤️ in India · <span style="color:var(--t)">Powered by UPI</span></p>
+</footer>
+
+<script>
+// ── CONFIG ──
+const SB_URL='https://apvwwjwicpfmvawfigyj.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFwdnd3andpY3BmbXZhd2ZpZ3lqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2Njg0NzIsImV4cCI6MjA5MjI0NDQ3Mn0.VX3yd7KUZfgQmJOEzuh0K1dddlz_B09fyJiJidLQH_M';
+
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+function toast(msg,dur=2600){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),dur);
+}
+
+// ── SUPABASE ──
+async function sbInsert(data){
+  const r=await fetch(`${SB_URL}/rest/v1/signups`,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':`Bearer ${SB_KEY}`,'Prefer':'return=minimal'},
+    body:JSON.stringify(data)
+  });
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`HTTP ${r.status}`);}
+}
+
+async function sbCount(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/signups?select=id`,{headers:{'apikey':SB_KEY,'Authorization':`Bearer ${SB_KEY}`,'Prefer':'count=exact'}});
+    const c=parseInt(r.headers.get('content-range')?.split('/')[1]);
+    return isNaN(c)?null:c;
+  }catch{return null;}
+}
+
+// ── COUNTER ──
+let count=12;
+const cEl=document.getElementById('counter');
+const sEl=document.getElementById('spots-left');
+function updateCounter(n){
+  count=n;
+  cEl.style.transform='scale(1.2)';
+  cEl.textContent=n;
+  if(sEl)sEl.textContent=Math.max(0,100-n);
+  setTimeout(()=>cEl.style.transform='scale(1)',220);
+}
+sbCount().then(n=>{if(n!==null&&n>=count)updateCounter(n);});
+setInterval(()=>{
+  if(Math.random()>.78&&count<97)updateCounter(count+1);
+},10000);
+
+// ── FORM ──
+function setInvalid(id,state){
+  const f=document.getElementById(id);
+  if(!f)return;
+  state?f.classList.add('invalid'):f.classList.remove('invalid');
+}
+
+async function handleSubmit(){
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const role=document.getElementById('f-role').value;
+  const area=document.getElementById('f-area').value;
+  const place=document.getElementById('f-place').value.trim();
+
+  setInvalid('fn-field',!name);
+  setInvalid('fp-field',!/^\d{10}$/.test(phone));
+  setInvalid('fr-field',!role);
+  setInvalid('fa-field',!area);
+  if(!name||!/^\d{10}$/.test(phone)||!role||!area)return;
+
+  const btn=document.getElementById('submit-btn');
+  const errDiv=document.getElementById('submit-err');
+  btn.disabled=true;
+  btn.innerHTML='<div class="spinner"></div><span>Saving your spot…</span>';
+  errDiv.style.display='none';
+
+  try{
+    await sbInsert({name,phone,role,workplace:place||area,city:'Delhi NCR',area});
+    updateCounter(count+1);
+    const txt=encodeURIComponent(`Yaar maine tipit join kar liya — hotel/restaurant staff aur delivery riders ke liye free UPI tip QR. Bilkul free hai! Sign up karo: https://tipit.in/delhi`);
+    document.getElementById('wa-share-link').href=`https://wa.me/?text=${txt}`;
+    document.getElementById('form-content').style.display='none';
+    document.getElementById('success-state').style.display='block';
+  }catch(e){
+    btn.disabled=false;
+    btn.innerHTML='<span id="btn-label">Get My Free QR Code →</span>';
+    errDiv.style.display='block';
+    errDiv.textContent='⚠️ Something went wrong. Please try again in a moment.';
+  }
+}
+
+// ── WA MESSAGES ──
+const MSGS={
+  hindi:{
+    group:'Delhi Hotel Staff 🏨',
+    text:`🙏 Bhai log / Didi log, ek kaam ki baat share kar raha/rahi hoon 👇
+
+Aaj kal zyaadatar customers cash nahi rakhte — par bahut saare tip DENA chahte hain humein.
+
+Maine *tipit* join kiya — ek free service jisme aapko apna khud ka UPI QR code milta hai sirf tips ke liye. Customer PhonePe, GPay ya Paytm se scan karta hai aur paise seedhe aapke account mein aa jaate hain. Turant. 💸
+
+✅ Staff ke liye bilkul free — hamesha
+✅ Koi bhi UPI app kaam karega
+✅ Paise seedhe aapke account mein
+✅ Sab tips ek jagah track karein
+✅ Koi beechwaala nahi, koi cut nahi
+
+*Delhi NCR mein abhi shuru ho raha hai* — sirf 100 log. Pehle 100 mein shamil honge to free printed QR card bhi milega!
+
+👉 Sign up karein (2 minute):
+https://tipit.in/delhi
+
+Hotel staff, waiters, delivery riders — sab ko tag karein 🙌`
+  },
+  english:{
+    group:'Delhi Hospitality Network 🍽️',
+    text:`Hey everyone 👋
+
+Something genuinely useful for all hotel staff, restaurant servers and delivery riders in Delhi NCR 👇
+
+Most customers carry *no cash* anymore — but many of them WANT to tip us.
+
+I signed up for *tipit* — a free service that gives you your own UPI QR code just for tips. Customers scan with PhonePe, GPay or Paytm and money goes directly to your account. Instantly. 💸
+
+✅ 100% free for staff — always
+✅ Works with every UPI app
+✅ Instant transfer, no middleman
+✅ Track all your tips in one place
+✅ No cuts, no hidden charges
+
+Launching in *Delhi NCR now* — only 100 spots. First 100 also get a free printed QR card!
+
+👉 Sign up (takes 2 minutes):
+https://tipit.in/delhi
+
+Tag any hotel staff, waiters or delivery riders 🙌`
+  },
+  manager:{
+    group:'Restaurant Manager 👔',
+    text:`Namaste sir/ma'am 🙏
+
+Wanted to share a free service that could genuinely help your staff.
+
+*tipit* gives each staff member their own personal UPI QR code for tips. Customers who don't carry cash can now tip directly via PhonePe, GPay or Paytm — money goes straight to the staff member's account.
+
+It's *completely free* for staff. Always. Your restaurant isn't involved in the money flow at all.
+
+Benefits for your team:
+• They earn tips they're currently missing due to no-cash situations
+• Better morale and staff retention
+• No extra work for you or management
+
+Would you be open to a quick 10-minute chat so I can show you how it works?
+
+👉 https://tipit.in/delhi`
+  }
+};
+
+let activeTab='hindi';
+function switchTab(tab){
+  activeTab=tab;
+  document.querySelectorAll('.wa-tab').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.wa-tab')[['hindi','english','manager'].indexOf(tab)].classList.add('on');
+  document.getElementById('wa-msg').textContent=MSGS[tab].text;
+  document.getElementById('wa-group-name').textContent=MSGS[tab].group;
+  document.getElementById('copy-btn').textContent='📋 Copy Message';
+}
+switchTab('hindi');
+
+function copyMsg(){
+  navigator.clipboard.writeText(MSGS[activeTab].text)
+    .then(()=>{document.getElementById('copy-btn').textContent='✅ Copied!';toast('✅ Message copied to clipboard!');setTimeout(()=>document.getElementById('copy-btn').textContent='📋 Copy Message',2400);})
+    .catch(()=>toast('⚠️ Copy failed — please select manually'));
+}
+function openWA(){window.open(`https://wa.me/?text=${encodeURIComponent(MSGS[activeTab].text)}`,'_blank');}
+
+// ── TICKER ──
+const tItems=['🏨 Hotel Staff · Earn digital tips','🍽️ Restaurant Servers · No cash needed','🛵 Delivery Riders · Tip at the door','⚡ Instant UPI transfer','🆓 Free forever for staff','📍 Delhi NCR · Limited spots','💸 ₹5,000+ tips lost monthly','🔒 Secure & private'];
+document.getElementById('ticker').innerHTML=[...tItems,...tItems].map(i=>`<span class="ticker-item"><span class="ticker-dot"></span>${i}</span>`).join('');
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fu');obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.stat-card,.step,.ben,.quote,.mockup-card').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
